@@ -41,17 +41,37 @@ async function run() {
             res.send(result)
         })
 
-        app.get('/destinations', async(req, res) => {
+        app.get('/destinations', async (req, res) => {
             const result = await destinationCollection.find().toArray()
             res.send(result)
         })
 
-        app.get('/destinations/:id', async(req, res) => {
+        app.get('/destinations/:id', async (req, res) => {
             const id = req.params.id
             const query = {
                 _id: new ObjectId(id)
             }
             const result = await destinationCollection.findOne(query)
+            res.send(result)
+        })
+
+        app.patch('/destinations/:id', async (req, res) => {
+            const id = req.params.id
+            const updatedData = await req.body
+            const result = await destinationCollection.updateOne(
+                { _id: new ObjectId(id) },
+                { $set: updatedData }
+            )
+            res.send(result)
+        })
+
+        app.delete('/destinations/:id', async(req, res) => {
+            const id = req.params.id
+            const query = { 
+                _id: new ObjectId(id)
+            }
+            const result = await destinationCollection.deleteOne(query)
+            console.log(result);
             res.send(result)
         })
 
